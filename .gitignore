@@ -1,0 +1,12 @@
+# Secrets & generated configs
+.env
+mcp_config.json
+*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
