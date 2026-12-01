@@ -1,3 +1,8 @@
+---
+name: mobile-react-native
+description: Build cross-platform iOS and Android apps with React Native and Expo Router, skipping web SEO unless web-rendered.
+---
+
 # Skill: Mobile React Native / Expo
 
 ## Purpose

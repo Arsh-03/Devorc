@@ -16,8 +16,9 @@ $ErrorActionPreference = "Stop"
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $TargetDir = Join-Path $env:USERPROFILE ".gemini\antigravity"
+$ConfigDir = Join-Path $env:USERPROFILE ".gemini\config"
 
-Write-Host "==> Installing AI Agent Orchestration Kit to: $TargetDir" -ForegroundColor Cyan
+Write-Host "==> Installing Devorc to: $ConfigDir and $TargetDir" -ForegroundColor Cyan
 
 # 1. Verify prerequisites
 $missing = @()
@@ -34,6 +35,9 @@ if ($missing.Count -gt 0) {
 if (-not (Test-Path $TargetDir)) {
     New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
 }
+if (-not (Test-Path $ConfigDir)) {
+    New-Item -ItemType Directory -Path $ConfigDir -Force | Out-Null
+}
 
 # 2. Initialize .env from .env.example if missing
 $EnvFile = Join-Path $ScriptDir ".env"
@@ -48,11 +52,13 @@ if (-not (Test-Path $EnvFile)) {
 function Install-KitItem {
     param(
         [string]$Name,
+        [string]$DestBase = $TargetDir,
+        [string]$DestName = $Name,
         [bool]$IsDirectory
     )
 
     $Src = Join-Path $ScriptDir $Name
-    $Dest = Join-Path $TargetDir $Name
+    $Dest = Join-Path $DestBase $DestName
 
     if (-not (Test-Path $Src)) {
         Write-Warning "Source $Src not found, skipping."
@@ -93,9 +99,14 @@ function Install-KitItem {
     Write-Host "    Copied $Name -> $Dest" -ForegroundColor Green
 }
 
-Install-KitItem -Name "GEMINI.md" -IsDirectory $false
-Install-KitItem -Name "skills" -IsDirectory $true
-Install-KitItem -Name "workflows" -IsDirectory $true
+# Antigravity 2.0 global discovery (~/.gemini/config/)
+Install-KitItem -Name "GEMINI.md" -DestBase $ConfigDir -IsDirectory $false
+Install-KitItem -Name "skills" -DestBase $ConfigDir -IsDirectory $true
+
+# Legacy & MCP config directory (~/.gemini/antigravity/)
+Install-KitItem -Name "GEMINI.md" -DestBase $TargetDir -IsDirectory $false
+Install-KitItem -Name "skills" -DestBase $TargetDir -IsDirectory $true
+Install-KitItem -Name "workflows" -DestBase $TargetDir -DestName "global_workflows" -IsDirectory $true
 
 # 4. Render mcp_config.json from template + .env
 $TemplateFile = Join-Path $ScriptDir "mcp_config.template.json"

@@ -1,3 +1,8 @@
+---
+name: db-mongodb
+description: Design MongoDB schemas, compound indexes, and connection pools via MongoDB MCP, Mongoose, or Motor/Beanie.
+---
+
 # Skill: Database — MongoDB (Atlas / Mongoose / Motor)
 
 ## Purpose

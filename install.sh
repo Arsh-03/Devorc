@@ -9,6 +9,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_DIR="${HOME}/.gemini/antigravity"
+CONFIG_DIR="${HOME}/.gemini/config"
 MODE="symlink"
 
 for arg in "$@"; do
@@ -28,7 +29,7 @@ for arg in "$@"; do
   esac
 done
 
-echo "==> Installing AI Agent Orchestration Kit to: ${TARGET_DIR}"
+echo "==> Installing Devorc to: ${CONFIG_DIR} and ${TARGET_DIR}"
 
 # 1. Verify prerequisites
 missing=0
@@ -43,7 +44,7 @@ if [ "$missing" -ne 0 ]; then
   exit 1
 fi
 
-mkdir -p "${TARGET_DIR}"
+mkdir -p "${TARGET_DIR}" "${CONFIG_DIR}"
 
 # 2. Initialize .env from .env.example if missing
 ENV_FILE="${SCRIPT_DIR}/.env"
@@ -56,8 +57,10 @@ fi
 # 3. Helper to link or copy items with backup
 install_item() {
   local name="$1"
+  local dest_base="${2:-${TARGET_DIR}}"
+  local dest_name="${3:-${name}}"
   local src="${SCRIPT_DIR}/${name}"
-  local dest="${TARGET_DIR}/${name}"
+  local dest="${dest_base}/${dest_name}"
 
   if [ ! -e "${src}" ]; then
     echo "WARNING: Source ${src} not found, skipping." >&2
@@ -85,9 +88,14 @@ install_item() {
   fi
 }
 
-install_item "GEMINI.md"
-install_item "skills"
-install_item "workflows"
+# Antigravity 2.0 global discovery (~/.gemini/config/)
+install_item "GEMINI.md" "${CONFIG_DIR}" "GEMINI.md"
+install_item "skills" "${CONFIG_DIR}" "skills"
+
+# Legacy & MCP config directory (~/.gemini/antigravity/)
+install_item "GEMINI.md" "${TARGET_DIR}" "GEMINI.md"
+install_item "skills" "${TARGET_DIR}" "skills"
+install_item "workflows" "${TARGET_DIR}" "global_workflows"
 
 # 4. Render mcp_config.json from template + .env using Node.js for safe JSON escaping
 TEMPLATE_FILE="${SCRIPT_DIR}/mcp_config.template.json"

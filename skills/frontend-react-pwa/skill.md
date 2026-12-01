@@ -1,3 +1,8 @@
+---
+name: frontend-react-pwa
+description: Build React, Vite, or Next.js Progressive Web Apps with TypeScript, Tailwind CSS, offline service workers, and web app manifests.
+---
+
 # Skill: Frontend React / Next.js / Vite + PWA
 
 ## Purpose

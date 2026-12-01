@@ -1,3 +1,8 @@
+---
+name: qa-browser-auditor
+description: Verify integrated Web/PWA apps end-to-end via Playwright/Browser MCP for console errors, network failures, responsiveness, and SEO.
+---
+
 # Skill: QA & Browser Auditor (`qa-browser-auditor`)
 
 ## Purpose

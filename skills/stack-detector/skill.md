@@ -1,3 +1,8 @@
+---
+name: stack-detector
+description: Detect the repository tech stack or ingest raw prompts, PDFs, PPTs, and wireframes on a fresh start before loading implementation skills.
+---
+
 # Skill: Dynamic Stack Detector & Requirement Intake
 
 ## Purpose

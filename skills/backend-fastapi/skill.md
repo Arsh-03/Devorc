@@ -1,3 +1,8 @@
+---
+name: backend-fastapi
+description: Build async Python FastAPI backends with Pydantic v2 validation, structured error handling, CORS, and healthchecks.
+---
+
 # Skill: Backend Python FastAPI
 
 ## Purpose

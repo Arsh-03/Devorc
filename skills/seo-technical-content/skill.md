@@ -1,3 +1,8 @@
+---
+name: seo-technical-content
+description: Enforce SSR/meta tags, canonical URLs, JSON-LD Schema.org, semantic H1-H3 hierarchy, sitemaps, and Core Web Vitals for Web/PWA projects.
+---
+
 # Skill: Technical SEO & Content Structure (`seo-technical-content`)
 
 > **Applicability Rule:** Run this skill **ONLY** for Web / PWA / Next.js / Vite browser-rendered projects. **SKIP** for native React Native (iOS/Android) builds unless an Expo Web / web-rendered target is explicitly part of the project.

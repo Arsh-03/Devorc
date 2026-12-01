@@ -1,3 +1,8 @@
+---
+name: stitch-ui
+description: Query Google Stitch MCP for screen designs, extract layout/tokens/typography, and translate them into Tailwind React or React Native components.
+---
+
 # Skill: Google Stitch UI Design Extraction (`stitch-ui`)
 
 ## Purpose

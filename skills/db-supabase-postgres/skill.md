@@ -1,3 +1,8 @@
+---
+name: db-supabase-postgres
+description: Design PostgreSQL and Supabase schemas, migrations, indexes, and Row-Level Security policies via Supabase MCP.
+---
+
 # Skill: Database — Supabase & PostgreSQL
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: backend-node-express
+description: Build TypeScript Node.js + Express REST APIs with Zod validation, security middleware, and centralized error handling.
+---
+
 # Skill: Backend Node.js / Express (TypeScript)
 
 ## Purpose

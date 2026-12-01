@@ -1,3 +1,8 @@
+---
+name: microservices-docker
+description: Containerize multi-service architectures with multi-stage Dockerfiles, healthchecks, and docker-compose orchestration.
+---
+
 # Skill: Microservices & Docker Orchestration
 
 ## Purpose
